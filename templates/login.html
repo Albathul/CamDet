@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAMDET Login</title>
+
+    <style>
+
+        /* PAGE BACKGROUND */
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(
+                120deg,
+                #14251F,
+                #263D33,
+                #14251F
+            );
+
+            background-size: 300% 300%;
+            animation: bgAnimation 8s ease infinite;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        @keyframes bgAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* LOGIN FORM */
+
+        form {
+            background: #263D33;
+            padding: 30px;
+            width: 320px;
+            border-radius: 18px;
+
+            box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+
+            transition: 0.4s ease;
+
+            border: 1px solid #B8A078;
+        }
+
+        form:hover {
+            transform: translateY(-5px);
+        }
+
+        /* LOGIN HEADING */
+
+        h2 {
+            color: #B8A078;
+            text-align: center;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        /* INPUT FIELDS */
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 20px;
+
+            background: #14251F;
+            color: #EDE9DF;
+
+            border: 1px solid #B8A078;
+            border-radius: 6px;
+
+            box-sizing: border-box;
+            outline: none;
+
+            transition: 0.3s ease;
+        }
+
+        /* PLACEHOLDER */
+
+        input::placeholder {
+            color: #B5B9AE;
+        }
+
+        /* INPUT FOCUS */
+
+        input:focus {
+            border-color: #D0B98F;
+            box-shadow: 0 0 8px rgba(184,160,120,0.5);
+        }
+
+        /* LOGIN BUTTON */
+
+        button {
+            width: 100%;
+            padding: 12px;
+
+            background: #B8A078;
+            color: #14251F;
+
+            border: none;
+            border-radius: 8px;
+
+            font-weight: bold;
+            font-size: 16px;
+
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #D0B98F;
+            transform: translateY(-2px);
+        }
+
+        /* REGISTER LINK */
+
+        a {
+            color: #B8A078;
+            font-weight: bold;
+            text-decoration: none;
+            position: relative;
+        }
+
+        a:hover {
+            text-decoration: underline;
+            color: #D0B98F;
+        }
+
+        /* CAMDET BRANDING */
+
+        .main-heading {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #EDE9DF;
+            animation: fadeIn 1.2s ease;
+        }
+
+        .main-heading h1 {
+            font-size: 40px;
+            font-weight: 800;
+            letter-spacing: 6px;
+
+            color: #B8A078;
+
+            text-shadow: 0 4px 15px rgba(184,160,120,0.25);
+
+            transition: 0.3s;
+        }
+
+        .main-heading h1:hover {
+            letter-spacing: 9px;
+        }
+
+        /* TAGLINE */
+
+        .main-heading p {
+            font-size: 15px;
+            letter-spacing: 4px;
+
+            color: #EDE9DF;
+
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        /* SUBTITLE */
+
+        .main-heading span {
+            display: block;
+            font-size: 13px;
+
+            color: #B5B9AE;
+
+            margin-top: 8px;
+            letter-spacing: 1px;
+        }
+
+        /* FADE ANIMATION */
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* FORM PARAGRAPH */
+
+        form p {
+            color: #EDE9DF;
+            font-size: 13px;
+        }
+
+        /* HORIZONTAL LINE */
+
+        hr {
+            border: none;
+            border-top: 1px solid #B8A078;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 600px) {
+
+            form {
+                width: 90%;
+                padding: 25px;
+            }
+
+            .main-heading h1 {
+                font-size: 30px;
+            }
+
+        }
+        .camdet-logo {
+    text-align: center;
+    background: transparent;
+    padding: 20px 5px;
+    color: #eac58a;
+    }
+
+    .camdet-symbol {
+    width: 160px;
+    max-width: 75%;
+    filter: drop-shadow(0 0 8px #b98a45);
+    }
+
+    .camdet-logo h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(40px, 10vw, 65px);
+    font-weight: 500;
+    letter-spacing: 13px;
+    margin-top: 0;
+    padding-top: 0;
+    background: linear-gradient(
+        120deg, #fff0c1, #bd8845, #ffe4a5
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    }
+
+    .tagline {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 7px;
+    color: #e9d4ae;
+    margin-top: 8px;
+    }
+
+    .gold-line {
+    height: 2px;
+    background: linear-gradient(
+        90deg, transparent, #d6a85e, transparent
+    );
+    margin: 20px auto;
+    position: relative;
+    }
+
+    .gold-line span {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #ffe4a1;
+    border-radius: 50%;
+    top: -5px;
+    left: 50%;
+    box-shadow: 0 0 12px #ffdf91;
+    }
+    .error-message {
+    display: none;
+    color: #ffb4a2;
+    background: rgba(120, 40, 30, 0.2);
+    border: 1px solid #bd8065;
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 14px;
+    margin-top: 15px;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+    </style>
+    <script>
+        function checkLogin() {
+    const message = document.getElementById("error-message");
+
+    message.innerHTML =
+    "You are a new user! Please register first.";
+
+    message.style.display = "block";
+}
+    </script>
+</head>
+
+<body>
+
+    <center>
+        <p id="error-message" class="error-message">
+        </p>
+                <div class="camdet-logo">
+        <svg class="camdet-symbol" viewBox="0 0 300 190"
+            xmlns="http://www.w3.org/2000/svg">
+
+            <defs>
+            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff0b8"/>
+                <stop offset="35%" stop-color="#bd8740"/>
+                <stop offset="65%" stop-color="#ffe2a0"/>
+                <stop offset="100%" stop-color="#a66b2c"/>
+            </linearGradient>
+
+            <filter id="glow">
+                <feGaussianBlur stdDeviation="4" result="blur"/>
+                <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+            </filter>
+            </defs>
+
+            <!-- Camera focus corners -->
+            <g fill="none" stroke="url(#gold)" stroke-width="5">
+            <path d="M45 55 V20 H80"/>
+            <path d="M220 20 H255 V55"/>
+            <path d="M45 135 V170 H80"/>
+            <path d="M220 170 H255 V135"/>
+            </g>
+
+            <!-- Outer C -->
+            <path d="M207 48
+            C184 23 143 17 111 31
+            C78 45 60 70 44 95
+            C60 120 78 145 111 159
+            C143 173 184 167 207 142
+            L192 128
+            C174 146 146 150 121 140
+            C99 131 84 112 70 95
+            C84 78 99 59 121 50
+            C146 40 174 44 192 62 Z"
+            fill="none" stroke="url(#gold)"
+            stroke-width="8" stroke-linejoin="round"/>
+
+            <!-- Inner C -->
+            <path d="M198 65
+            C178 48 150 45 128 55
+            C106 65 94 79 82 95
+            C94 111 106 125 128 135
+            C150 145 178 142 198 125"
+            fill="none" stroke="url(#gold)"
+            stroke-width="5"/>
+
+            <!-- Centre sparkle -->
+            <g transform="translate(150 95)" filter="url(#glow)">
+            <path d="M0 -24 L4 -4 L24 0 L4 4
+                    L0 24 L-4 4 L-24 0 L-4 -4 Z"
+                    fill="#ffe8a6"/>
+            <circle r="5" fill="#fff8d9"/>
+            </g>
+
+        </svg>
+        </div>
+        <div class="main-heading">
+
+            <h1>CAMDET</h1>
+
+            <p>SEE THE WORLD SMARTER</p>
+
+            <span>Real-Time Object Detection System</span>
+
+        </div>
+
+        <form method="post">
+
+            <h2>Login</h2>
+
+            <br><br>
+
+            <input type="email" name="mail" placeholder="Email">
+
+            <br><br>
+
+            <input type="password" name="pass" placeholder="Password">
+
+            <br><br>
+
+            <button type="submit">Login</button>
+
+            <br><br>
+
+            <hr>
+
+            <p>
+                Are you a new User?
+                <a href="/reg">Register Here</a>
+            </p>
+            
+        </form>
+        {% if mes %}
+        <p style="color:whitesmoke;">{{ mes }}</p>
+        {% endif %}
+    </center>
+
+</body>
+</html>

@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CAMDET - History Page</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #14251F;
+    min-height: 100vh;
+    color: #EDE9DF;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #263D33;
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 700;
+    color: #B8A078;
+    margin: 10px 10px 35px;
+}
+
+.profile {
+    background: #14251F;
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    border: 1px solid #B8A078;
+}
+
+.profile small {
+    color: #B5B9AE;
+    font-size: 12px;
+}
+
+.profile h3 {
+    margin-top: 5px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.nav-title {
+    color: #B5B9AE;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin: 0 10px 15px;
+}
+
+.nav-item {
+    display: block;
+    padding: 13px 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    color: #EDE9DF;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-item:hover {
+    background: #14251F;
+    color: #B8A078;
+    transform: translateX(4px);
+}
+
+.nav-item.active {
+    background: #B8A078;
+    color: #14251F;
+    font-weight: 600;
+}
+
+.logout {
+    margin-top: auto;
+    padding: 13px;
+    background: #14251F;
+    color: #EDE9DF;
+    border: 1px solid #B8A078;
+    border-radius: 10px;
+    text-align: center;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.logout:hover {
+    background: #B8A078;
+    color: #14251F;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 250px;
+    min-height: 100vh;
+    padding: 45px;
+}
+
+/* HISTORY CONTAINER */
+
+.history-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    background: #263D33;
+    padding: 30px 22px;
+    border: 1px solid #B8A078;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.history-container:hover {
+    box-shadow: 0 15px 35px rgba(184,160,120,0.15);
+}
+
+.history-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.history-icon {
+    font-size: 35px;
+    color: #B8A078;
+}
+
+.history-heading h2 {
+    font-size: 27px;
+    color: #EDE9DF;
+}
+
+/* TABLE */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+thead th {
+    text-align: left;
+    font-size: 14px;
+    color: #B8A078;
+    padding: 15px 10px;
+    border-bottom: 1px solid #B8A078;
+    white-space: nowrap;
+}
+
+tbody tr {
+    transition: 0.3s;
+}
+
+tbody tr:hover {
+    background: rgba(184,160,120,0.08);
+}
+
+tbody td {
+    padding: 16px 10px;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(184,160,120,0.2);
+}
+
+.living {
+    color: #A8D5B5;
+    font-weight: 600;
+}
+
+.non-living {
+    color: #D0B98F;
+    font-weight: 600;
+}
+
+.confidence {
+    font-weight: 600;
+}
+
+.datetime {
+    color: #B5B9AE;
+    white-space: nowrap;
+}
+
+.session {
+    color: #B8A078;
+}
+
+.detection-image {
+    width: 90px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #B8A078;
+    transition: 0.3s;
+}
+
+.detection-image:hover {
+    transform: scale(1.5);
+}
+
+.empty-message {
+    text-align: center;
+    padding: 35px;
+    color: #B5B9AE;
+}
+
+.history-footer {
+    margin-top: 25px;
+    font-size: 13px;
+    color: #B5B9AE;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 190px;
+    }
+
+    .main {
+        margin-left: 190px;
+        padding: 25px 18px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .sidebar {
+        width: 65px;
+        padding: 20px 8px;
+    }
+
+    .logo {
+        font-size: 17px;
+        margin: 10px 0 25px;
+    }
+
+    .profile,
+    .nav-title,
+    .nav-item,
+    .logout {
+        display: none;
+    }
+
+    .main {
+        margin-left: 65px;
+        padding: 20px 12px;
+    }
+
+    .history-container {
+        padding: 20px 12px;
+    }
+
+    .history-heading h2 {
+        font-size: 20px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">CamDet.</div>
+
+    <div class="profile">
+        <small>LOGGED IN AS</small>
+        <h3>{{ name }}</h3>
+    </div>
+
+    <div class="nav-title">MENU</div>
+
+    <a href="/dashboard" class="nav-item">Dashboard</a>
+
+    <a href="/analytics" class="nav-item">Analytics</a>
+
+    <a href="/history" class="nav-item active">History</a>
+
+    <a href="/logout" class="logout">Logout</a>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+    <div class="history-container">
+
+        <div class="history-heading">
+
+            <span class="history-icon">&#8635;</span>
+
+            <h2>Detection History</h2>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Session ID</th>
+                        <th>Date & Time</th>
+                        <th>Image</th>
+                        <th>Object</th>
+                        <th>Category</th>
+                        <th>Confidence</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% if records %}
+
+                        {% for record in records %}
+
+                        <tr>
+
+                            <td class="session">
+                                #{{ record.session_id }}
+                            </td>
+
+                            <td class="datetime">
+                                {{ record.detected_at.strftime('%d-%m-%Y %I:%M %p') if record.detected_at else 'N/A' }}
+                            </td>
+
+                            <td>
+                                {% if record.image_path %}
+                                    <img
+                                    src="{{ url_for('static', filename=record.image_path) }}"
+                                    class="detection-image"
+                                    alt="Detected object">
+                                {% else %}
+                                    N/A
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {{ record.object_name }}
+                            </td>
+
+                            <td>
+
+                                {% if record.category == 'Living' %}
+
+                                    <span class="living">
+                                        Living
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="non-living">
+                                        Non-living
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td class="confidence">
+
+                                {{ "%.0f"|format(record.confidence * 100) }}%
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <tr>
+                            <td colspan="6" class="empty-message">
+                                No detection history available yet.
+                                Start a detection session!
+                            </td>
+                        </tr>
+
+                    {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="history-footer">
+
+            Showing your previous object detection results.
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

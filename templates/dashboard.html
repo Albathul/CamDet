@@ -1,0 +1,448 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CamDet | Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #14251F;
+            color: #EDE9DF;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: #263D33;
+            padding: 28px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #B8A078;
+            margin: 10px 10px 35px;
+        }
+
+        .profile {
+            background: #14251F;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px solid #B8A078;
+        }
+
+        .profile small {
+            color: #B5B9AE;
+            font-size: 12px;
+        }
+
+        .profile h3 {
+            margin: 5px 0 0;
+            font-size: 16px;
+            font-weight: 500;
+            color: #EDE9DF;
+        }
+
+        .nav-title {
+            color: #B5B9AE;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin: 0 10px 15px;
+        }
+
+        .nav-item {
+            padding: 13px 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            color: #EDE9DF;
+            font-size: 14px;
+        }
+
+        .nav-item.active {
+            background: #B8A078;
+            color: #14251F;
+            font-weight: 600;
+        }
+
+        .nav-item.disabled {
+            color: #B5B9AE;
+        }
+
+        .soon {
+            font-size: 10px;
+            margin-left: 5px;
+            color: #B8A078;
+        }
+
+        .logout {
+            margin-top: auto;
+            padding: 13px;
+            background: #14251F;
+            color: #EDE9DF;
+            border: 1px solid #B8A078;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .logout:hover {
+            background: #B8A078;
+            color: #14251F;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            margin-left: 250px;
+            padding: 35px 45px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .topbar h1 {
+            color: #B8A078;
+            font-size: 27px;
+            margin: 0;
+        }
+
+        .topbar p {
+            color: #EDE9DF;
+            font-size: 13px;
+            margin: 5px 0 0;
+        }
+
+        .status {
+            background: #263D33;
+            padding: 9px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #A8D5B5;
+        }
+
+        /* CAMERA CARD */
+
+        .camera-card {
+            background: #263D33;
+            border: 1px solid #B8A078;
+            padding: 25px;
+            border-radius: 18px;
+            max-width: 950px;
+        }
+
+        .camera-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .camera-heading h2 {
+            font-size: 19px;
+            color: #B8A078;
+            margin: 0;
+        }
+
+        .camera-heading span {
+            font-size: 12px;
+            color: #EDE9DF;
+        }
+
+        .camera-screen {
+            width: 100%;
+            min-height: 300px;
+            background: #14251F;
+            border: 1px solid #B8A078;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        #camera {
+            display: none;
+            width: 100%;
+            height: auto;
+            max-height: 500px;
+            object-fit: contain;
+        }
+
+        .camera-placeholder {
+            text-align: center;
+            padding: 30px;
+            color: #B5B9AE;
+        }
+
+        .camera-placeholder h3 {
+            color: #B8A078;
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        /* BUTTONS */
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 22px;
+        }
+
+        .controls button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 9px;
+            background: #B8A078;
+            color: #14251F;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .controls button:hover {
+            background: #D0B98F;
+            transform: translateY(-2px);
+        }
+        
+.nav-item {
+    display: block;
+    width: 100%;
+    padding: 13px 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    color: #EDE9DF;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-item:hover {
+    background: #14251F;
+    color: #B8A078;
+    transform: translateX(4px);
+}
+
+.nav-item.active {
+    background: #B8A078;
+    color: #14251F;
+    font-weight: 600;
+}
+
+        .controls .stop {
+            background: #263D33;
+            border: 1px solid #B8A078;
+            color: #EDE9DF;
+        }
+
+        .controls .stop:hover {
+            background: #B8A078;
+            color: #14251F;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            margin-top: 30px;
+            color: #B5B9AE;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width: 768px) {
+            .sidebar {
+                width: 190px;
+            }
+
+            .main {
+                margin-left: 190px;
+                padding: 25px 18px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .topbar h1 {
+                font-size: 21px;
+            }
+
+            .camera-screen {
+                min-height: 220px;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .sidebar {
+                width: 65px;
+                padding: 20px 8px;
+            }
+
+            .logo {
+                font-size: 17px;
+                margin: 10px 0 25px;
+            }
+
+            .profile,
+            .nav-title,
+            .nav-item,
+            .logout {
+                display: none;
+            }
+
+            .main {
+                margin-left: 65px;
+                padding: 20px 12px;
+            }
+
+            .controls {
+                flex-wrap: wrap;
+            }
+         
+        }
+    </style>
+
+    <script>
+        function startCamera() {
+            const camera = document.getElementById("camera");
+            const placeholder = document.getElementById("placeholder");
+
+            camera.style.display = "block";
+            placeholder.style.display = "none";
+
+            camera.src = "/video_feed";
+        }
+
+        function stopCamera() {
+            const camera = document.getElementById("camera");
+            const placeholder = document.getElementById("placeholder");
+
+            camera.removeAttribute("src");
+            camera.style.display = "none";
+            placeholder.style.display = "block";
+        }
+    </script>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+   
+<div class="sidebar">
+
+    <div class="logo">CamDet.</div>
+
+    <div class="profile">
+        <small>LOGGED IN AS</small>
+        <h3>{{ name }}</h3>
+    </div>
+
+    <div class="nav-title">MENU</div>
+
+    <a href="/dashboard" class="nav-item active">Dashboard</a>
+
+    <a href="/analytics" class="nav-item">Analytics</a>
+
+    <a href="/history" class="nav-item">History</a>
+
+    <a href="/logout" class="logout">Logout</a>
+
+</div>
+
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main">
+
+        <div class="topbar">
+
+            <div>
+                <h1>Welcome to CamDet!</h1>
+                <p>AI Powered Real-Time Object Detection</p>
+            </div>
+
+            <div class="status">● System Ready</div>
+
+        </div>
+
+
+        <!-- CAMERA SECTION -->
+
+        <div class="camera-card">
+
+            <div class="camera-heading">
+                <h2>Live Camera Detection</h2>
+                <span>YOLO Object Detection</span>
+            </div>
+
+            <div class="camera-screen">
+
+                <div class="camera-placeholder" id="placeholder">
+                    <h3>Camera Preview</h3>
+                    <p>Click Start Camera to begin object detection.</p>
+                </div>
+
+                <img id="camera" alt="Live object detection feed">
+
+            </div>
+
+
+            <div class="controls">
+
+                <button onclick="startCamera()">
+                    Start Camera
+                </button>
+
+                <button class="stop" onclick="stopCamera()">
+                    Stop Camera
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer">
+            CamDet © 2026 | Object Detection System
+        </div>
+
+    </div>
+
+</body>
+</html>
+```

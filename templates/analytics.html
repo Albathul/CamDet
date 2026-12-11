@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CamDet | Analytics</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #14251F;
+            color: #EDE9DF;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: #263D33;
+            padding: 28px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #B8A078;
+            margin: 10px 10px 35px;
+        }
+
+        .profile {
+            background: #14251F;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px solid #B8A078;
+        }
+
+        .profile small {
+            color: #B5B9AE;
+            font-size: 12px;
+        }
+
+        .profile h3 {
+            margin: 5px 0 0;
+            font-size: 16px;
+            font-weight: 500;
+            color: #EDE9DF;
+        }
+
+        .nav-title {
+            color: #B5B9AE;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin: 0 10px 15px;
+        }
+
+        .nav-item {
+            display: block;
+            width: 100%;
+            padding: 13px 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            color: #EDE9DF;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .nav-item:hover {
+            background: #14251F;
+            color: #B8A078;
+            transform: translateX(4px);
+        }
+
+        .nav-item.active {
+            background: #B8A078;
+            color: #14251F;
+            font-weight: 600;
+        }
+
+        .logout {
+            margin-top: auto;
+            padding: 13px;
+            background: #14251F;
+            color: #EDE9DF;
+            border: 1px solid #B8A078;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .logout:hover {
+            background: #B8A078;
+            color: #14251F;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            margin-left: 250px;
+            min-height: 100vh;
+            padding: 40px 45px;
+        }
+
+        /* ANALYTICS CONTAINER */
+
+        .analytics-container {
+            background: #14251F;
+            border: 1px solid #263D33;
+            border-radius: 20px;
+            padding: 25px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .analytics-container > h2 {
+            color: #B8A078;
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        /* STATISTICS */
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .stat-card {
+            background: #263D33;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(184,160,120,0.2);
+            transition: 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(184,160,120,0.12);
+        }
+
+        .stat-card p {
+            color: #B5B9AE;
+            font-size: 15px;
+        }
+
+        .stat-card h1 {
+            color: #B8A078;
+            font-size: 35px;
+            margin-top: 8px;
+        }
+
+        /* DISTRIBUTION */
+
+        .distribution {
+            background: #263D33;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 25px;
+            border: 1px solid rgba(184,160,120,0.2);
+        }
+
+        .distribution h2 {
+            color: #EDE9DF;
+            font-size: 20px;
+            margin-bottom: 25px;
+        }
+
+        .progress-section {
+            margin-bottom: 25px;
+        }
+
+        .progress-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .progress-section p {
+            display: flex;
+            justify-content: space-between;
+            color: #EDE9DF;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            background: #14251F;
+            height: 15px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .living-bar {
+            height: 100%;
+            background: #B8A078;
+              width: var(--bar-width, 0%);
+            border-radius: 20px;
+            transition: width 0.5s ease;
+            
+        }
+
+        .nonliving-bar {
+            height: 100%;
+              width: var(--bar-width, 0%);
+            background: #A8D5B5;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+
+            .sidebar {
+                width: 190px;
+            }
+
+            .main {
+                margin-left: 190px;
+                padding: 25px 18px;
+            }
+
+            .analytics-container > h2 {
+                font-size: 22px;
+            }
+
+            .stat-card h1 {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .sidebar {
+                width: 65px;
+                padding: 20px 8px;
+            }
+
+            .logo {
+                font-size: 17px;
+                margin: 10px 0 25px;
+            }
+
+            .profile,
+            .nav-title,
+            .nav-item,
+            .logout {
+                display: none;
+            }
+
+            .main {
+                margin-left: 65px;
+                padding: 20px 12px;
+            }
+
+            .analytics-container {
+                padding: 15px;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-card h1 {
+                font-size: 28px;
+            }
+
+            .distribution {
+                padding: 18px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div class="logo">CamDet.</div>
+
+        <div class="profile">
+            <small>LOGGED IN AS</small>
+            <h3>{{ name }}</h3>
+        </div>
+
+        <div class="nav-title">MENU</div>
+
+        <a href="/dashboard" class="nav-item">Dashboard</a>
+
+        <a href="/analytics" class="nav-item active">Analytics</a>
+
+        <a href="/history" class="nav-item">History</a>
+
+        <a href="/logout" class="logout">Logout</a>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main">
+
+        <div class="analytics-container">
+
+            <h2>📊 Analytics Dashboard</h2>
+
+            <!-- STATISTICS -->
+
+            <div class="stats-container">
+
+                <div class="stat-card">
+                    <p>Total Detections</p>
+                    <h1>{{ total }}</h1>
+                </div>
+
+                <div class="stat-card">
+                    <p>Unique Objects</p>
+                    <h1>{{ unique_objects }}</h1>
+                </div>
+
+                <div class="stat-card">
+                    <p>Living Objects</p>
+                    <h1>{{ living }}</h1>
+                </div>
+
+                <div class="stat-card">
+                    <p>Non-living Objects</p>
+                    <h1>{{ nonliving }}</h1>
+                </div>
+
+            </div>
+
+
+            <!-- DETECTION DISTRIBUTION -->
+
+            <div class="distribution">
+
+                <h2>Detection Distribution</h2>
+
+                <!-- LIVING -->
+
+                <div class="progress-section">
+
+                    <p>
+                        Living
+                        <span>{{ living_percent }}%</span>
+                    </p>
+
+                    <div class="progress-bar">
+
+                        <div class="living-bar"
+                            style="--bar-width: {{ living_percent }}%;">
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- NON-LIVING -->
+
+                <div class="progress-section">
+
+                    <p>
+                        Non-living
+                        <span>{{ nonliving_percent }}%</span>
+                    </p>
+
+                    <div class="progress-bar">
+
+                        <div class="nonliving-bar"
+                            style="--bar-width: {{ nonliving_percent }}%;">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CAMDET - Create Account</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #14251F;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+form {
+    background: #263D33;
+    padding: 35px;
+    width: 440px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: appear 0.7s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h2 {
+    text-align: center;
+    color: #B8A078;
+    margin-bottom: 25px;
+}
+
+.field {
+    margin-bottom: 17px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    background: #14251F;
+    color: #EDE9DF;
+    border: 1px solid #B8A078;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+input::placeholder {
+    color: #B5B9AE;
+}
+
+input:focus {
+    border-color: #B8A078;
+    box-shadow: 0 0 5px #B8A078;
+}
+
+.password-box {
+    display: flex;
+    gap: 5px;
+}
+
+.password-box input {
+    flex: 1;
+}
+
+.password-box button {
+    padding: 8px;
+    font-size: 12px;
+}
+
+button {
+    background: #B8A078;
+    color: #14251F;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #D0B98F;
+    color: #14251F;
+    transform: scale(1.03);
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.reset {
+    background: #263D33;
+    color: #EDE9DF;
+}
+
+.reset:hover {
+    background: #D0B98F;
+    color: #14251F;
+}
+
+.strength {
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+#message {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.hint {
+    color: #EDE9DF;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.server-message {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #A8D5B5;
+}
+
+a {
+    color: #B8A078;
+}
+
+hr {
+    margin-top: 20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<center>
+
+<form action="/reg" method="POST" id="registerForm">
+
+    <h2>Create Account</h2>
+
+    <div class="field">
+        <input type="text"
+        id="fname"
+        name="fname"
+        placeholder="Firstname"
+        required>
+    </div>
+
+    <div class="field">
+        <input type="text"
+        id="lname"
+        name="lname"
+        placeholder="Lastname"
+        required>
+    </div>
+
+    <div class="field">
+        <input type="email"
+        id="mail"
+        name="mail"
+        placeholder="Email"
+        required>
+    </div>
+
+    <div class="field">
+
+        <div class="password-box">
+
+            <input type="password"
+            id="pass"
+            name="pass"
+            placeholder="Create password"
+            required
+            minlength="8">
+
+            <button type="button" onclick="togglePassword()">
+                👁
+            </button>
+
+        </div>
+
+        <div class="strength" id="strength">
+            Password strength: Not entered
+        </div>
+
+        <div class="hint">
+            Minimum 8 characters.
+        </div>
+
+    </div>
+
+    <div class="field">
+
+        <input type="password"
+        id="confirm"
+        placeholder="Confirm password"
+        required>
+
+    </div>
+
+    <div class="buttons">
+
+        <button type="submit">
+            Register
+        </button>
+
+        <button type="reset" class="reset">
+            Reset
+        </button>
+
+    </div>
+
+    <!-- JavaScript validation message -->
+    <p id="message"></p>
+
+    <!-- Flask server message -->
+    {% if mes %}
+        <p class="server-message">{{ mes }}</p>
+    {% endif %}
+
+    <hr>
+
+    <a href="/">
+        Already have an account? Login
+    </a>
+
+</form>
+
+</center>
+
+<script>
+
+// SHOW / HIDE PASSWORD
+
+function togglePassword() {
+
+    let password = document.getElementById("pass");
+
+    if (password.type === "password") {
+        password.type = "text";
+    }
+    else {
+        password.type = "password";
+    }
+
+}
+
+
+// PASSWORD STRENGTH
+
+let pass = document.getElementById("pass");
+
+pass.addEventListener("input", function() {
+
+    let strength = document.getElementById("strength");
+
+    if (pass.value.length < 8) {
+
+        strength.innerHTML = "Weak password";
+        strength.style.color = "red";
+
+    }
+
+    else if (/[A-Z]/.test(pass.value) &&
+             /[0-9]/.test(pass.value) &&
+             /[^A-Za-z0-9]/.test(pass.value)) {
+
+        strength.innerHTML = "Strong password";
+        strength.style.color = "green";
+
+    }
+
+    else {
+
+        strength.innerHTML = "Medium password";
+        strength.style.color = "orange";
+
+    }
+
+});
+
+
+// FORM VALIDATION
+
+document.getElementById("registerForm")
+.addEventListener("submit", function(event) {
+
+    let fname = document.getElementById("fname").value.trim();
+
+    let lname = document.getElementById("lname").value.trim();
+
+    let email = document.getElementById("mail").value.trim();
+
+    let password = document.getElementById("pass").value;
+
+    let confirm = document.getElementById("confirm").value;
+
+    let message = document.getElementById("message");
+
+    message.style.color = "#F2A29A";
+
+    if (fname === "") {
+
+        event.preventDefault();
+        message.innerHTML = "Please enter your first name";
+
+    }
+
+    else if (lname === "") {
+
+        event.preventDefault();
+        message.innerHTML = "Please enter your last name";
+
+    }
+
+    else if (email === "") {
+
+        event.preventDefault();
+        message.innerHTML = "Please enter your email address";
+
+    }
+
+    else if (password.length < 8) {
+
+        event.preventDefault();
+        message.innerHTML = "Password must contain 8 characters";
+
+    }
+
+    else if (password !== confirm) {
+
+        event.preventDefault();
+        message.innerHTML = "Passwords do not match!";
+
+    }
+
+    else {
+
+        // Allow form submission to Flask
+        // Flask checks the database and handles registration
+
+        message.style.color = "#A8D5B5";
+        message.innerHTML = "Submitting registration...";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
